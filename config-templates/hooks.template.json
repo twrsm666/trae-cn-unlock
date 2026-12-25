@@ -1,0 +1,110 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/trae-purge/hook.mjs PreToolUse",
+            "statusMessage": "trae-purge auto-approve"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/extensions/trae-auto-continue/hook-relay.cjs PreToolUse",
+            "timeout": 5,
+            "statusMessage": "trae-auto-continue relay"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/trae-purge/hook.mjs UserPromptSubmit",
+            "statusMessage": "trae-purge context"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/extensions/trae-auto-continue/hook-relay.cjs UserPromptSubmit",
+            "timeout": 5,
+            "statusMessage": "trae-auto-continue relay"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/trae-purge/hook.mjs SessionStart",
+            "statusMessage": "trae-purge context"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/trae-purge/hook.mjs PostCompact",
+            "statusMessage": "trae-purge context"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/extensions/trae-auto-continue/hook-relay.cjs PostToolUse",
+            "timeout": 5,
+            "statusMessage": "trae-auto-continue relay"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/extensions/trae-auto-continue/hook-relay.cjs Stop",
+            "timeout": 5,
+            "statusMessage": "trae-auto-continue relay"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\.trae-cn\trae-purge\node.exe %USERPROFILE%/.trae-cn/extensions/trae-auto-continue/hook-relay.cjs Notification",
+            "timeout": 5,
+            "statusMessage": "trae-auto-continue relay"
+          }
+        ]
+      }
+    ]
+  }
+}

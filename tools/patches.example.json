@@ -1,0 +1,13 @@
+{
+  "_comment": "Example schema only. orig_hex and patch_hex below are synthetic placeholder bytes for format illustration, NOT real binary signatures.",
+  "binary": "example_module.dll",
+  "patches": [
+    {
+      "name": "example_patch_slot_1",
+      "offset": 1048576,
+      "orig_hex": "9090909090909090",
+      "patch_hex": "31c0c39090909090",
+      "note": "User supplies version-verified bytes obtained from their own analysis."
+    }
+  ]
+}

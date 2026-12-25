@@ -1,0 +1,10 @@
+{
+  "name": "trae-probe-bridge",
+  "displayName": "Trae Probe Bridge",
+  "version": "1.0.0",
+  "publisher": "local-probe",
+  "engines": { "vscode": "^1.107.0" },
+  "main": "./extension.js",
+  "activationEvents": ["*"],
+  "contributes": {}
+}

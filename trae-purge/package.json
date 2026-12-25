@@ -1,0 +1,13 @@
+{
+  "name": "trae-purge",
+  "version": "2.1.0",
+  "description": "Trae CN 3.4+ 破甲适配：原生 Hooks（PreToolUse 自动放行 + 上下文注入）+ 本地桥接扩展（hooks 开关/host 运行模式/设置）+ 用户规则 + full_access + 可回滚。",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "trae-purge": "bin/trae-purge.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

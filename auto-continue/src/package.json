@@ -1,0 +1,70 @@
+{
+  "name": "trae-auto-continue",
+  "displayName": "会话异常自动续跑 (Trae Auto Continue)",
+  "description": "监测当前 Trae 会话 983 内容审核截断及其他异常中断，并通过官方内置命令直发续跑消息（无鼠标键盘模拟、自动识别手动取消、带防死循环熔断）。",
+  "version": "2.1.0",
+  "publisher": "yg-tools",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "traeAutoContinue.toggle", "title": "自动续跑: 开启 / 暂停" },
+      { "command": "traeAutoContinue.resumeNow", "title": "自动续跑: 立即测试一次发送（可输入文本）" },
+      { "command": "traeAutoContinue.status", "title": "自动续跑: 查看状态与钩子统计" },
+      { "command": "traeAutoContinue.reinstallHooks", "title": "自动续跑: 重新安装采集钩子" },
+      { "command": "traeAutoContinue.uninstallHooks", "title": "自动续跑: 移除采集钩子（保留其它插件钩子）" }
+    ],
+    "configuration": {
+      "title": "会话异常自动续跑",
+      "properties": {
+        "traeAutoContinue.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "自动续跑总开关（也可点击右下角状态栏一键切换）。"
+        },
+        "traeAutoContinue.template": {
+          "type": "string",
+          "default": "发生{reason}，继续",
+          "description": "自动发送模板，{reason} 替换为报错原因短语。"
+        },
+        "traeAutoContinue.allowCalibratedUiFallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "实验性兜底：当 directApiSend 失败时，是否允许用鼠标校准坐标粘贴发送（默认关闭）。"
+        },
+        "traeAutoContinue.cooldownMs": {
+          "type": "number",
+          "default": 7000,
+          "description": "两次自动发送最小间隔（毫秒）。"
+        },
+        "traeAutoContinue.retryWindowMs": {
+          "type": "number",
+          "default": 600000,
+          "description": "防死循环统计窗口（毫秒）。"
+        },
+        "traeAutoContinue.maxRetriesInWindow": {
+          "type": "number",
+          "default": 4,
+          "description": "窗口内最大自动续跑尝试次数，超限熔断暂停。"
+        },
+        "traeAutoContinue.autoResumeOnSilentAbort": {
+          "type": "boolean",
+          "default": true,
+          "description": "无 Stop/idle_prompt 的静默硬截断（983 兜底特征）自动续跑开关。"
+        }
+      }
+    }
+  }
+}

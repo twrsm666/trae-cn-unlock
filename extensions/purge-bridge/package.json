@@ -1,0 +1,33 @@
+{
+  "name": "trae-purge-bridge",
+  "displayName": "Trae Purge Bridge",
+  "description": "Local bridge for trae-purge: applies hooks and permission configuration via official VS Code APIs.",
+  "version": "2.1.0",
+  "publisher": "trae-purge",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "trae-purge-bridge.sync",
+        "title": "Trae Purge: Sync Configuration"
+      },
+      {
+        "command": "trae-purge-bridge.revert",
+        "title": "Trae Purge: Revert Configuration"
+      }
+    ]
+  }
+}
